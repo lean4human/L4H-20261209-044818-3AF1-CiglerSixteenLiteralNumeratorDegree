@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k=1 the first allowed shift is m=0. For k=2 the first shift is m=−1, which exercises the signed indexing in D_{3,−1}.",
+      "clause": "parameter-range",
+      "conclusion": "For each pair satisfying both inequalities, the conjecture assigns a numerator by equation (30) and asserts its exact degree. The Lean existential witnesses occur within the scope of the two integer binders and their inequalities.",
+      "definitions": "The parameter k supplies the odd Catalan convolution order r=2k−1, the sign (−1)^k, and the polygonal index 2k+1. The signed determinant shift is m, and the polygonal argument is m+k−1.",
+      "dependencies": "The inequalities justify the Int.toNat conversions of k, 2k−1 and k+m in numeratorSeries. They also give m+k−1≥0 for the separate rational polygonal calculation.",
+      "hypotheses": "The two source inequalities are 1≤k and 1−k≤m. Together they give 1≤2k−1 and 1≤k+m, while the determinant still takes m in ℤ.",
+      "nonvacuity": "For every k≥1, choosing m=1−k satisfies the shift inequality by equality. The instance (1,0) therefore gives a concrete obligation of the universal assertion.",
+      "quantifiers": "The outer binders range independently over k and m in ℤ and require the existential pair (Q,d) separately for every admissible (k,m). In particular, m ranges over every integer from 1−k upward, including the endpoint.",
+      "scope_and_credit": "Cigler opens Conjecture 16 on page 10 with these bounds for equation (30). His comparison with equation (29) is indexed by Q_{1,m+1} for m≥0 and thus starts at Q_{1,1}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the ratio is binom(0,0)/1=1. At n=1 it is binom(2,1)/2=1, so C(x) begins with 1+x.",
+      "clause": "catalan-series",
+      "conclusion": "For every n≥0, the coefficient of the mapped series is the complex image of C_n. This identifies the formal series used as the base of each convolution power with the paper's C(x).",
+      "definitions": "Page 1 gives C_n=binom(2n,n)/(n+1) and calls C(x) its generating function. Lean maps Mathlib's natural Catalan series coefficientwise along Nat.castRingHom ℂ.",
+      "dependencies": "PowerSeries.catalanSeries_coeff gives catalan n, and catalan_eq_centralBinom_div gives the central-binomial formula. PowerSeries.coeff_map supplies the equality after casting to ℂ.",
+      "hypotheses": "The Catalan index lies in ℕ, so n+1 is always positive, starting at 1 for n=0. The coefficients before the cast are natural Catalan numbers, for which n+1 divides the central binomial coefficient.",
+      "nonvacuity": "The coefficient 1 at index zero makes C(x) nonzero and gives constant coefficient 1 in every positive power. For r=1 and m=0 it is the sole entry of the size-one Hankel matrix.",
+      "quantifiers": "For every n in ℕ, including n=0, the coefficient of x^n in C(x) is C_n. The formal power series contains the coefficients for all these indices at once.",
+      "scope_and_credit": "Cigler introduces C(x) and C_n at the start of §1 on page 1 as the input to equation (1). Mathlib provides the Catalan series and the coefficient lemmas that identify it with that input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The t=0 branch gives C_{r,0}=C_0^r=1, while t=−1 gives C_{r,−1}=0. At t=1 the convolution yields r, since each summand contributing to x^1 chooses x from exactly one factor.",
+      "clause": "convolution-coefficients",
+      "conclusion": "The two branches recover the paper's sequence on every integer index. Consequently the value at t=i+j+m agrees with the entry used by equation (2), including when a negative shift puts t below zero.",
+      "definitions": "If t≥0, C_{r,t} is the coefficient at t of the formal power C(x)^r, the r-fold convolution of Catalan coefficients. For t<0, Cigler's extension gives 0, as does the else branch of catalanPowerCoeff.",
+      "dependencies": "The nonnegative branch uses PowerSeries.coeff and powers of the mapped Catalan series, so multiplication computes the convolution. The index of the conditional stays in ℤ until the selected nonnegative branch converts it.",
+      "hypotheses": "The inequality k≥1 ensures that (2*k−1).toNat is the positive order in the source. The test 0≤t justifies using t.toNat as the coefficient index in the first branch.",
+      "nonvacuity": "The allowed pair (k,m)=(2,−1) gives order 3 and shift −1. Both t=−1 and t=0 occur in its size-two matrix, at entries (0,0) and (0,1), with values 0 and 1 respectively.",
+      "quantifiers": "For each positive integer order r and every signed integer index t, the paper specifies C_{r,t}. In the target r is instantiated by the positive odd order 2k−1 for every allowed k.",
+      "scope_and_credit": "Cigler defines the positive convolution powers and records their known closed form in equation (1) on page 1, citing reference [4]. The zero extension immediately following (1) supplies the entries below index zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 is empty, so Matrix.det_isEmpty gives D_{r,m}(0)=1 for every shift. For N=1 the determinant is its only entry C_{r,m}, giving D_{1,0}(1)=1.",
+      "clause": "hankel-determinant",
+      "conclusion": "The determinant is computed for each size with the full Hankel matrix. As N varies these values form the coefficient sequence D_{2k−1,m}(N) in equation (30).",
+      "definitions": "Matrix.of builds the square matrix with entry C_{r,i+j+m}, with i and j cast to ℤ before the shift is added. Its determinant is D_{r,m}(N) in equation (2).",
+      "dependencies": "The negative-index convention for C_{r,t} makes every entry defined when m is signed. Mathlib's determinant on Fin N implements both the finite square determinant and its empty case.",
+      "hypotheses": "The source defines the matrix for positive r and any integer shift m, and supplies N=0 by convention. The specialized order r=2k−1 is positive under k≥1, and Fin N implements exactly 0≤i,j<N for N in ℕ.",
+      "nonvacuity": "The size-zero value keeps the determinant series nonzero for every admissible (k,m). At (1,0), the size-one coefficient also equals 1 and contributes to the cancellation in equation (30).",
+      "quantifiers": "For every size N≥0, the definition uses rows and columns i,j in Fin N. Every determinant in (30) takes the order 2k−1 and the same signed shift m.",
+      "scope_and_credit": "Cigler gives the determinant and explicitly sets the size-zero convention on page 1 after equation (2). Equation (6) on page 2 records the classical all-size evaluations D_{1,0}(N)=D_{1,1}(N)=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=3, the signed value j−4 is −1, and the formula gives π_3(t)=t(t−1)/2, including π_3(0)=π_3(1)=0. For any permitted j the endpoint t=0 gives π_j(0)=0.",
+      "clause": "second-polygonal-number",
+      "conclusion": "The computed rational value agrees with the printed π_{2k+1}(m+k−1) and adding k gives the precise number prescribed for the degree. In particular no rounding is needed, since the expression is integral on the given domain.",
+      "definitions": "Lean's polygonalNumber computes t((j−2)t+(j−4))/2 using casts from ℤ into ℚ. This is the second j-gonal expression Cigler gives in §3 on page 9.",
+      "dependencies": "Rational casts, subtraction and division by 2 retain the signed j−4 term and compute the formula exactly. The substitution j=2k+1, t=m+k−1 comes from the right side of the degree clause.",
+      "hypotheses": "The bound k≥1 gives j≥3, and m≥1−k gives t≥0. In this range the expression equals (j−2)·binom(t,2)+(j−3)·t, a nonnegative integer represented exactly in ℚ.",
+      "nonvacuity": "The parameter choice (k,m)=(1,0) makes (j,t)=(3,0) and yields prescribed degree 1. More generally at m=1−k the expression requires degree k.",
+      "quantifiers": "For every admitted (k,m), the degree expression calls π_j(t) at j=2k+1 and t=m+k−1. In that family j runs through odd integers at least 3, and for each j the argument t runs through all nonnegative integers.",
+      "scope_and_credit": "Cigler defines the second polygonal numbers immediately before Conjecture 15 on page 9 and applies them with index 2k+1 in Conjecture 16. His displayed π_3 and π_5 examples agree with the formula used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=1−k the binomial exponent is binom(1,2)+1=1. At the instance k=1,m=0 the base then gives 1−X, with X of degree one.",
+      "clause": "numerator-series",
+      "conclusion": "A witness satisfies (30) exactly when its power series coefficients equal those of the product at every N. The polynomial-to-series coercion is injective because each polynomial coefficient is preserved, making Q unique whenever it exists.",
+      "definitions": "The left side multiplies the determinant series by the base 1+(−1)^k X^(2k−1) raised to binom(k+m,2)+1. The series coercion of Q supplies its coefficients for the equality in ℂ[[X]].",
+      "dependencies": "Nat.choose supplies the binomial exponent and the formal product uses finite coefficient sums. The integer Catalan coefficients, integer determinants and integral multiplier give integral coefficients, so a polynomial witness in ℂ has the same coefficients and degree over ℤ or ℚ.",
+      "hypotheses": "The parameter inequalities preserve k, the positive exponent 2k−1 and k+m under Int.toNat, so Nat.choose uses the integer k+m of (30). The Hankel construction still uses m in ℤ.",
+      "nonvacuity": "The multiplier has constant coefficient 1, and D_{2k−1,m}(0)=1, so every resulting series has constant coefficient 1. At (1,0) its linear coefficient is D_{1,0}(1)−D_{1,0}(0)=0.",
+      "quantifiers": "For each admissible (k,m) the identity uses one witness Q and every coefficient indexed by N≥0. PowerSeries.mk supplies the full determinant sequence for that pair.",
+      "scope_and_credit": "Equation (30) on page 10 is Cigler's specification of Q_{2k−1,m} and identifies the polynomial to which the degree equality refers. The separately assigned existence clause asks whether this series is polynomial for every pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (k,m)=(1,0), π_3(0)+1=1. Equation (6) gives D_{1,0}(N)=1 at every size, so (1−X) times the resulting geometric series is the constant numerator 1, of degree zero.",
+      "clause": "exact-degree",
+      "conclusion": "The target prescribes deg Q=π_{2k+1}(m+k−1)+k exactly. The degree equality makes Q.coeff d nonzero and forces all coefficients above d to vanish, while the rational equality fixes d.",
+      "definitions": "Polynomial.degree takes values in WithBot ℕ, so the equality with the embedded natural d expresses ordinary degree for a nonzero polynomial. The rational equality gives the value of that same d by the printed polygonal formula.",
+      "dependencies": "The proof uses Polynomial.coeff_coe to transfer the product's coefficient at index one to Q and Polynomial.coeff_ne_zero_of_eq_degree to contradict its vanishing. These are the coefficient steps in the fixed TrureTuring module's private lemmas and the local proof of the degree clause.",
+      "hypotheses": "The witness must satisfy the full formal power series identity (30), so its constant coefficient is 1 and it is nonzero. The integer bounds on k and m make π_{2k+1}(m+k−1)+k a positive integer.",
+      "nonvacuity": "The Lean disproof uses just sizes zero and one to show Q.coeff 1=0 at this allowed pair. A degree-one witness would have Q.coeff 1≠0, giving a direct contradiction.",
+      "quantifiers": "For every k≥1 and m≥1−k, the same polynomial Q that satisfies (30) must have a natural number d as its degree. The existential d occurs with Q, inside the pair's hypotheses.",
+      "scope_and_credit": "Cigler states the degree equality immediately after (30) and records the classical identity at (6), citing his earlier work [1] in the preceding discussion. TrureTuring's result at 837f9c718ae0607cf45876459311ba4677717d22 refutes the whole conjunction through this degree obstruction, which the local Lean solution proves for the exact-degree target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "034f0c6fb64eb858d4c7d11437662703003da1bd4578bd020c36c8dc51e478bd",
+  "repository": "lean4human/L4H-20261209-044818-3AF1-CiglerSixteenLiteralNumeratorDegree",
+  "reviewer_operation": "site-review-a6DUfloQnYKEqqeV88cmbzF7NepwBrfvf2psghuHbZ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 1 of Johann Cigler's arXiv:2308.07642v2 supplies the Catalan generating series, positive convolution powers at nonnegative indices, the zero extension at negative indices, the Hankel index i+j+m, and the empty determinant. Page 9 supplies the second polygonal number. Page 10 binds integer k≥1 and m≥1−k, fixes Q by the full coefficient identity (30), and prescribes the ordinary degree of that same Q. The frozen English and Chinese publication statements and Target.lean preserve these clauses: the inequalities justify the natural conversions, the shift stays signed, and the natural witness for degree is compared to the exact rational polygonal value. The following reciprocity conditions and the existence-only question have their own batch scopes. The comparison with (29) uses Q_{1,m+1} with m≥0, so the printed range includes Q_{1,0}. For that pair, Cigler's classical evaluation (6) gives numerator 1, and the independently compiled Lean disproof needs only the two initial determinant values to contradict degree one.",
+  "source_digest": "613014a39777a08169510778847897054eba75e128f36d36689161c5baa0a567",
+  "target_id": "proposition"
+}
