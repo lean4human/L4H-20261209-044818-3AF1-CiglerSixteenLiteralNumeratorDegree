@@ -24,6 +24,30 @@
           "value": "这个公式给出了汉克尔行列式生成级数乘上式（30）的因子后，分子最高非零项的次数。"
         }
       },
+      "review": {
+        "boundary_cases": "At a negative entry index the Catalan-power coefficient is zero, and at size N=0 the empty determinant is one. The least shift for each k is 1−k, where the multiplier exponent is one and the prescribed degree is k. The pair k=1,m=0 is in that boundary family and gives 1−X and degree one. The later comparison with (29) covers Q_{1,m+1} for m≥0 and starts at Q_{1,1}.",
+        "correspondence": {
+          "conclusion": "A single polynomial Q must both equal the entire formal series product in equation (30) and have ordinary degree π_{2k+1}(m+k−1)+k. The source formula refers to Q identified by the coefficient identity.",
+          "correspondence": "The signed shift goes directly into the Hankel entries and Int.toNat preserves the nonnegative indices and positive exponents where used. Coercion of Q into formal power series preserves each coefficient, and Q.degree=(d : WithBot ℕ) followed by the rational equality fixes the actual degree of Q.",
+          "definitions": "Page 1 gives C_n and the coefficients of C(x)^r with zero extension to negative indices, then defines D_{r,m}(N) using i+j+m and D_{r,m}(0)=1. Page 9 defines π_j(t)=t((j−2)t+(j−4))/2, which the target evaluates using exact rationals.",
+          "hypotheses": "The outer variables k,m are integers satisfying k≥1 and m≥1−k, and each Hankel size N is natural including zero. This gives r=2k−1≥1, k+m≥1 and m+k−1≥0, with signed shifts retained.",
+          "reviewer": "site-review-a6DUfloQnYKEqqeV88cmbzF7NepwBrfvf2psghuHbZ8",
+          "scope": "The exact-degree assertion covers every pair in the printed range, including k=1,m=0. Equation (30) identifies the witness whose degree is asserted. The existence-only and reciprocal-sign questions have their own source scope entries.",
+          "source_statement": "Johann Cigler, arXiv:2308.07642v2, §3, page 10, Conjecture 16. Equation (30) specifies Q_{2k−1,m}, and the equality immediately following it prescribes the polynomial's exact degree."
+        },
+        "dependencies": "The frozen target uses Mathlib's Catalan series and coefficient map, finite matrix determinant, formal power series and polynomial degree. The fixed upstream module uses the empty and singleton determinants to compute the linear coefficient at (1,0). The local proof replays that calculation and uses Polynomial.coeff_ne_zero_of_eq_degree, under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "The parameters k and m and entry indices t=i+j+m are in ℤ, determinant sizes N and indices of formal series coefficients are in ℕ, and Q is a polynomial over ℂ embedded coefficientwise into ℂ[[X]]. The hypotheses give positive k, 2k−1 and k+m before conversion to natural exponents. The degree formula uses exact arithmetic in ℚ with j=2k+1≥3 and t=m+k−1≥0. The determinant series and multiplier have integral coefficients, so any polynomial witness over ℂ has integral coefficients and the same degree over ℤ and ℚ.",
+        "evidence": {
+          "audit_sha256": "0df0f4a745f6b4b252362759d459b1d36323b1fed7fa5f28f0013ec853073931",
+          "owner_pull_request": 1,
+          "proposal_sha256": "034f0c6fb64eb858d4c7d11437662703003da1bd4578bd020c36c8dc51e478bd"
+        },
+        "nonvacuity": "All parameter values k≥1 admit m=1−k. The constant coefficient in (30) is always one, forcing each polynomial witness to be nonzero. At k=1,m=0 the two initial determinant values are one, so the linear coefficient of the product is zero and contradicts the nonzero coefficient forced by degree one.",
+        "preparer": "site-publication-ce63734919c7b575cb530d77055b55b15ae50746",
+        "reviewer": "site-review-a6DUfloQnYKEqqeV88cmbzF7NepwBrfvf2psghuHbZ8",
+        "source_sha256": "613014a39777a08169510778847897054eba75e128f36d36689161c5baa0a567",
+        "target_digest": "682c148e3aaa50fe63ccf18e0b6c1bf5086998f3f082f04f3e3875e5ed16a45b"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "ce63734919c7b575cb530d77055b55b15ae50746",
         "sha256": "613014a39777a08169510778847897054eba75e128f36d36689161c5baa0a567"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "682c148e3aaa50fe63ccf18e0b6c1bf5086998f3f082f04f3e3875e5ed16a45b"
     }
   }
